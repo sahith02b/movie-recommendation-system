@@ -1,0 +1,82 @@
+ <!DOCTYPE html>
+<html>
+
+<head>
+<title>Movie Recommendation System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>🎬 Movie Recommendation System</h1>
+
+<!-- Content Based Recommendation -->
+
+<h2>Search Similar Movies</h2>
+
+<form method="POST">
+
+<input type="text" name="movie" placeholder="Enter movie name">
+
+<button type="submit">Recommend</button>
+
+</form>
+
+{% if content_results is not none %}
+
+<h3>Recommended Movies</h3>
+
+<ul>
+
+{% for movie in content_results['title'] %}
+
+<li>{{ movie }}</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+<hr>
+
+<!-- Mood Based Recommendation -->
+
+<h2>Mood Based Recommendation</h2>
+
+<form method="POST">
+
+<select name="mood">
+
+<option value="happy">Happy</option>
+
+<option value="sad">Sad</option>
+
+<option value="excited">Excited</option>
+
+<option value="relaxed">Relaxed</option>
+
+</select>
+
+<button type="submit">Get Movies</button>
+
+</form>
+
+{% if mood_results is not none %}
+
+<h3>Mood Based Movies</h3>
+
+<ul>
+
+{% for movie in mood_results['title'] %}
+
+<li>{{ movie }}</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+</body>
+</html>
